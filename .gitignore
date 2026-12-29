@@ -1,0 +1,8 @@
+.env*
+*.json
+*.jsonl
+*.log
+*.db
+*.pem
+*.key
+.DS_Store

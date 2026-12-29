@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://antscan.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Look up an Antseed seller, track marketplace visibility, compare token prices, inspect settled volume and review request errors locally.">
+<title>Antseed Seller Monitor</title>
+<link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<script defer src="metrics.js"></script><script defer src="app.js"></script></head>
+<body>
+<svg class="defs" aria-hidden="true">
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 1.3 7"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M4 17h16l-2-4V9a6 6 0 1 0-12 0v4zM10 21h4"/></symbol>
+<symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="M9 15l6-6M9 9l-5 5a4.25 4.25 0 0 0 6 6l4-4M15 15l5-5a4.25 4.25 0 0 0-6-6l-4 4"/></symbol>
+<symbol id="export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+</svg>
+<header><nav class="wrap"><strong><img alt="" src="logo.svg">Seller Monitor</strong><span>Antseed</span>
+<button id="alerts"><svg><use href="#bell"/></svg>Alerts</button>
+<a href="https://github.com/itsmajik/antseed-seller-monitor" target="_blank" rel="noopener">GitHub ↗</a></nav></header>
+<main class="wrap">
+<div class="intro">
+<div class="profile"><div id="avatar"></div><div><div class="name"><h1 id="seller">Seller overview</h1><span id="visibility"></span></div>
+<div class="meta"><span id="identifier"></span><button id="share" title="Copy public seller link" aria-label="Copy public seller link"><svg><use href="#share"/></svg></button></div></div></div>
+<div class="tools"><button id="refreshBtn" title="Refresh data" aria-label="Refresh data"><svg><use href="#refresh"/></svg></button><button id="choose" class="primary"><svg><use href="#find"/></svg>Find seller</button></div>
+</div>
+<noscript>Enable JavaScript to display the monitor.</noscript>
+<div id="banner" role="status"></div>
+<div class="row switches">
+<div class="tabs" role="group" aria-label="Reporting window"><button data-days="1">24 hours</button><button data-days="7">7 days</button><button data-days="30">30 days</button></div>
+<span id="updated"></span></div>
+<div id="metrics"><div class="tiles">
+<section class="hero"><h2>Settled volume</h2><strong id="volume"></strong><p id="settlements"></p>
+<svg id="pattern" viewBox="0 0 160 145" aria-hidden="true"></svg></section>
+<section><h2>Reported requests</h2><strong id="requests"></strong><p id="tokens"></p></section>
+<section><h2>Listed models</h2><strong id="models"></strong><p id="seen"></p></section>
+<section><h2>Trust score</h2><strong id="trust"></strong><button class="link" id="trustLink">View breakdown →</button></section>
+</div>
+<div class="panels">
+<section><div class="row"><h3>Volume by model</h3><span class="hint">USDC</span></div>
+<div id="split"><div id="ring"><div><strong id="shareCount"></strong>Models</div></div><div id="legend"></div></div>
+<p id="allocationNote"></p></section>
+<section><div class="row"><h3>Request health</h3><button class="link" id="import">Import logs ↗</button></div>
+<div id="health"></div></section>
+</div>
+<section class="table">
+<div class="row"><div><h3>Model pricing</h3><p>USD per million tokens · Compare against other sellers</p></div>
+<div class="tools"><label><svg><use href="#find"/></svg><input type="search" id="query" placeholder="Filter models" aria-label="Filter models"></label>
+<button id="csv"><svg><use href="#export"/></svg>CSV</button></div></div>
+<div class="scroller"><table><thead><tr><th>Model</th><th>Input</th><th>Cached</th><th>Output</th><th>Other sellers</th><th><select id="compare" aria-label="Compare token price with median"><option value="0">Input vs median</option><option value="1">Cache vs median</option><option value="2">Output vs median</option></select></th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="pricingNote"></p>
+</section>
+</div><footer>Independent tool · <a href="https://antscan.co/api-docs" target="_blank" rel="noopener">Antscan API ↗</a><button class="link" id="help">How to read this dashboard</button><button class="link" id="sample">Load demo</button></footer>
+</main>
+<dialog id="dialog"><form method="dialog"><button class="close" aria-label="Close">×</button></form><h3 id="title"></h3><div id="body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
